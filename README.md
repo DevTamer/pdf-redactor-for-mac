@@ -118,6 +118,12 @@ See [`packaging/`](packaging/) for the `py2app` build used to produce the
 `.app`/`.dmg` published on the Releases page. `packaging/build_app.sh`
 builds in a fresh venv from the exact pinned `requirements.txt` (never from
 a local editable pdfcore), and runs the test suite there before building.
+It then installs the app as `/Applications/PDF Redactor.app`, replacing the
+copy there, so the copy Spotlight finds is the latest build. To keep it the
+only copy, it ejects `packaging/PDF Redactor.dmg` if that's mounted, deletes
+the build's own copy, and lists any other copies Spotlight still finds. It
+won't start while PDF Redactor is open. `--no-install` leaves the app in
+`packaging/dist` instead, and then an open installed copy doesn't stop it.
 
 ## Architecture
 
